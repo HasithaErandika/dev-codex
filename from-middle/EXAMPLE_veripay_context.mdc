@@ -1,0 +1,100 @@
+---
+description: VeriPay project context — always attached. Read before every response.
+alwaysApply: true
+---
+
+# Project: VeriPay
+> AI-powered invoice verification and financing platform for Sri Lanka SMEs.
+> Buildathon project — 24h build starting 16 May 2026, 10am.
+
+---
+
+## What this project does
+Sri Lankan SMEs upload invoices; AI verifies authenticity and generates a financing offer in under 10 seconds; buyers confirm receipt; audit trail locked in Postgres.
+
+## Current build status
+- [x] Architecture decided
+- [x] Database schema finalized
+- [ ] Auth working — Netlify Identity, 3 roles: supplier / buyer / financier
+- [ ] Core feature A: Invoice upload + Blob storage — in progress
+- [ ] Core feature B: Gemini AI verification via AI Gateway — not started
+- [ ] Core feature C: Buyer confirmation + Ballerina notification fan-out — not started
+- [ ] UI connected to real data (not mocked)
+- [ ] Deployed to staging/preview
+
+## Tech stack
+```
+Frontend:    React + TypeScript + Tailwind
+Backend:     Go (Netlify Functions) + Ballerina (notification service on Devant)
+Database:    Netlify Postgres (branch DBs for deploy previews)
+Auth:        Netlify Identity — roles: supplier, buyer, financier
+AI:          Gemini 1.5 Pro via Netlify AI Gateway
+Storage:     Netlify Blobs (invoice PDFs, company docs)
+Deployed:    Netlify — URL TBD
+Scheduled:   Netlify Scheduled Functions (nightly risk report cron)
+```
+
+## File structure (key files only)
+```
+src/
+  components/
+    InvoiceUpload.tsx     — file upload + progress
+    RiskScoreCard.tsx     — AI result display
+    BuyerConfirm.tsx      — buyer confirmation UI
+  hooks/
+    useInvoices.ts        — all invoice fetch/mutate
+    useAuth.ts            — Netlify Identity wrapper
+  pages/
+    supplier/             — supplier dashboard
+    buyer/                — buyer confirmation view
+    financier/            — risk portfolio view
+functions/
+  invoice-submit.go       — receives upload, writes to Blobs + DB
+  invoice-verify.go       — background fn: Gemini call via AI Gateway
+  invoice-confirm.go      — buyer confirms receipt
+  nightly-report.go       — scheduled: portfolio risk summary
+ballerina/
+  notify-service.bal      — fan-out: SMS + email + webhook on invoice events
+schema/
+  001_initial.sql         — invoices, companies, audit_events tables
+```
+
+## What is broken right now
+- [ ] Netlify Identity role assignment on signup — suspected: missing JWT claim config
+- [ ] Gemini response parsing — PDF text extraction via vision not returning structured JSON yet
+
+## What must NOT be touched
+- `schema/001_initial.sql` — migration already run on dev DB, do not alter
+- `ballerina/notify-service.bal` — owned by Member 3, hands off until hour 14
+
+## Decisions already made — do not re-debate these
+- Using Netlify Postgres not Supabase — track requirement mandates Netlify-native
+- No blockchain — Postgres append-only audit_events table is the audit trail
+- No real money movement — financing offer is a UI decision, not a transaction
+- Go for Netlify Functions — not Node, not Python — already decided
+- Ballerina only for notification fan-out — not for the core API
+
+## The demo / deadline
+Deadline: 17 May 2026, 10:00am
+Audience: Buildathon judges, Deploy Challenge track
+The one thing that must work perfectly: invoice upload → AI risk score → financing offer display
+What can be mocked if needed: buyer SMS notification, nightly report, multi-currency edge routing
+
+## Skill overrides for this project
+
+### /raiden-shogun override
+- Do not upgrade any dependency during the build — no time for breakage
+- All Go functions must return within 10 seconds — background functions handle anything longer
+- Every DB write must include a corresponding audit_events insert
+
+### /aibuilder override
+- Model: Gemini 1.5 Pro via Netlify AI Gateway — no direct Gemini API calls
+- Prompt strategy: zero-shot with structured JSON output instruction
+- Evaluation: manual — 5 real invoice samples in /evals folder
+- Do not suggest fine-tuning — no time and no training data
+
+### /uxlaw override
+- Design system: Tailwind + shadcn/ui
+- Primary action color: green (financing approved) / red (high risk) — do not change
+- The RiskScoreCard layout is approved — do not restructure it
+- Mobile viewport target: 390px (iPhone 14) — Sri Lanka users are mobile-first

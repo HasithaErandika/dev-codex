@@ -1,0 +1,151 @@
+---
+description: Auto-attach rules — copy this pattern for each file type in your project.
+---
+
+# How auto-attach works in Cursor
+
+Cursor `.mdc` files support a `globs` field in the frontmatter.
+When you open a file matching the glob, that rule loads automatically — no `/command` needed.
+
+Copy the template blocks below. Paste each one as a SEPARATE `.mdc` file in `.cursor/rules/`.
+
+---
+
+## TEMPLATE 1 — React components (frontend rules auto-load)
+
+Save as: `.cursor/rules/auto-react.mdc`
+
+```
+---
+description: React component rules for this project
+globs: src/components/**/*.tsx, src/pages/**/*.tsx, src/hooks/**/*.ts
+---
+
+You are working on a React component in [PROJECT NAME].
+
+Rules that always apply here:
+- All data fetching lives in custom hooks in src/hooks/ — never fetch inside a component
+- Loading states use the Skeleton component from [path] — not spinners
+- Error states display [your error component] — not raw error messages
+- All buttons that submit data must show a loading state during the request
+- Component names match their file names exactly
+
+Current component patterns in this project:
+- Form submission: [describe your pattern]
+- Auth checks: [describe your pattern]  
+- Real-time updates: [describe your pattern — Supabase realtime / polling / etc]
+
+Do not suggest:
+- Changing the folder structure
+- New state management libraries
+- useEffect for data fetching — we use [your data fetching approach]
+```
+
+---
+
+## TEMPLATE 2 — Serverless functions (backend rules auto-load)
+
+Save as: `.cursor/rules/auto-functions.mdc`
+
+```
+---
+description: Serverless function rules for this project
+globs: functions/**/*.ts, functions/**/*.go, netlify/functions/**/*
+---
+
+You are working on a serverless function in [PROJECT NAME].
+
+Rules that always apply here:
+- Every function validates its input before processing
+- Auth token is read from [header name] — not from query params
+- Database connections use [your connection pattern]
+- All functions return [your standard response shape]
+- Errors return [your standard error shape]
+
+Standard response shape:
+{
+  success: boolean,
+  data?: [type],
+  error?: string
+}
+
+Do not suggest:
+- Adding new dependencies without flagging it — we have a size budget on functions
+- Direct database access from functions that should go through [service layer]
+```
+
+---
+
+## TEMPLATE 3 — Ballerina services (integration rules auto-load)
+
+Save as: `.cursor/rules/auto-ballerina.mdc`
+
+```
+---
+description: Ballerina integration rules for this project
+globs: **/*.bal, ballerina/**/*
+---
+
+You are working on a Ballerina integration service in [PROJECT NAME].
+
+Rules that always apply here:
+- All HTTP clients are typed — no raw json:JsonObject parsing
+- Error unions over try-catch — use check keyword consistently
+- All external calls have retry logic: 3 retries, exponential backoff, no retry on 4xx
+- Parallel calls use named workers with wait — not sequential await chains
+- Every integration has a corresponding test in tests/
+
+Services in this project and their contracts:
+- [service name]: calls [external API], returns [type], fails by [behavior]
+- [service name]: calls [external API], returns [type], fails by [behavior]
+
+Do not suggest:
+- Changing the retry configuration — it was decided for compliance reasons
+- Switching to HTTP/2 clients — current Devant deployment doesn't support it
+```
+
+---
+
+## TEMPLATE 4 — Python / AI pipeline (ML rules auto-load)
+
+Save as: `.cursor/rules/auto-python.mdc`
+
+```
+---
+description: Python and AI pipeline rules for this project
+globs: **/*.py, models/**/*,  pipelines/**/*
+---
+
+You are working on the AI pipeline in [PROJECT NAME].
+
+Rules that always apply here:
+- All model calls go through [your wrapper function] — not direct API calls
+- Prompts are stored in prompts/ folder as .txt files — not hardcoded in Python
+- Every pipeline function has an eval script in evals/
+- SHAP / explainability output is logged for every prediction in production
+- No training runs without logging to [your experiment tracker]
+
+Current models in use:
+- [model name]: used for [task], input: [type], output: [type]
+- [model name]: used for [task], input: [type], output: [type]
+
+Evaluation baseline (do not let any change regress below these):
+- [metric]: [threshold]
+- [metric]: [threshold]
+
+Do not suggest:
+- New model architectures without a baseline comparison
+- Removing SHAP logging — it is required for the research component
+```
+
+---
+
+## How to use these templates
+
+1. Copy the relevant template blocks
+2. Save each as a separate `.mdc` file in `.cursor/rules/`
+3. Fill in the `[placeholders]` with your project specifics
+4. Cursor loads them automatically when you open matching files
+
+You can stack multiple auto-attach rules — opening a `.tsx` file can load both
+`auto-react.mdc` AND your `PROJECT_CONTEXT.mdc` simultaneously.

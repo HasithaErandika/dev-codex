@@ -1,0 +1,103 @@
+---
+description: Project context — always attached. Read this before every response.
+alwaysApply: true
+---
+
+# Project: [PROJECT NAME]
+> Fill this in when you start a project. Update it as things change.
+> This file is the single source of truth for what exists, what's broken, and what's next.
+
+---
+
+## What this project does
+<!-- One sentence. If you can't write one sentence, the project scope is unclear. -->
+
+
+## Current build status
+<!-- Be honest. Partial truths waste your own time. -->
+- [ ] Architecture decided
+- [ ] Database schema finalized
+- [ ] Auth working
+- [ ] Core feature A: [name] — [ ] not started / [ ] in progress / [ ] done
+- [ ] Core feature B: [name] — [ ] not started / [ ] in progress / [ ] done
+- [ ] Core feature C: [name] — [ ] not started / [ ] in progress / [ ] done
+- [ ] UI connected to real data (not mocked)
+- [ ] Deployed to staging/preview
+
+
+## Tech stack
+```
+Frontend:    [e.g. React + TypeScript + Tailwind]
+Backend:     [e.g. Go Netlify Functions / Ballerina on Devant]
+Database:    [e.g. Netlify Postgres / Supabase]
+Auth:        [e.g. Netlify Identity / Supabase Auth]
+AI:          [e.g. Gemini via Netlify AI Gateway]
+Storage:     [e.g. Netlify Blobs]
+Deployed:    [e.g. Netlify — URL here]
+```
+
+
+## File structure (key files only)
+```
+src/
+  components/     [what lives here]
+  hooks/          [what lives here]
+  pages/          [what lives here]
+functions/        [serverless functions]
+  [function-name].ts   — [what it does]
+  [function-name].go   — [what it does]
+ballerina/        [integration services if any]
+```
+
+
+## What is broken right now
+<!-- List every known issue. Do not hide them. -->
+- [ ] [issue description] — suspected cause: [your guess]
+- [ ] [issue description] — suspected cause: [your guess]
+
+
+## What must NOT be touched
+<!-- Regions of code that are fragile, working, or owned by another team member -->
+- `[file or function]` — reason: [why hands off]
+- `[file or function]` — reason: [why hands off]
+
+
+## Decisions already made — do not re-debate these
+<!-- Prevents Claude from suggesting alternatives to things you've already decided -->
+- Using [X] instead of [Y] because: [reason]
+- [Feature Z] is out of scope for this version
+- Data flows through [service] not [alternative]
+
+
+## The demo / deadline
+<!-- What are you shipping, when, and to whom -->
+Deadline: [date/time]
+Audience: [judges / client / users]
+The one thing that must work perfectly: [feature]
+What can be mocked if needed: [features]
+
+
+## Skill overrides for this project
+<!-- Which base skills need different rules for this project -->
+
+### /raiden-shogun override
+<!-- Any project-specific coding constraints -->
+- We are using [framework version X] — do not suggest upgrading during the build
+- All API responses must include [field] for audit trail purposes
+
+### /architect override
+<!-- Decisions already locked -->
+- Schema is finalized — do not suggest schema changes
+- Service boundaries are fixed — [list them]
+
+### /aibuilder override
+<!-- AI-specific context for this project -->
+- Model in use: [Gemini 1.5 Pro / Claude Sonnet / etc]
+- Prompt strategy decided: [few-shot / zero-shot / chain-of-thought]
+- Evaluation set location: [path or description]
+
+### /uxlaw override
+<!-- Design decisions already locked -->
+- Design system: [Tailwind / shadcn / custom]
+- Primary color: [value]
+- We are NOT changing the layout of [component] — it is approved by [person]
