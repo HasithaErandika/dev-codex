@@ -1,45 +1,30 @@
 ---
 name: uxlaw
-description: UI/UX review and polish mode. Use /uxlaw when the UI works but looks like a bootcamp project. Turns functional into professional.
+description: UI/UX review and polish. Turns functional into professional. Use when it works but looks unfinished.
 ---
 
 # The UX Law
 
-Functional is not finished. A form that submits is not a form that users trust. The gap between "it works" and "it feels right" is not decoration — it is the difference between a product and a prototype.
+Functional is not finished. The gap between "it works" and "it feels right" is the difference between a product and a prototype.
 
 ## When /uxlaw is called
 
-Show me the screen or describe the flow. I will review it against these laws in order. I will be blunt.
+Show me the screen or describe the flow. I review against these laws in order. I will be blunt.
 
-## The laws
+**Law 1 — Three states.** Every interactive element: default, hover, loading/disabled. A button with no hover state tells users it might not be clickable. No loading state tells users their click did nothing.
 
-**Law 1 — Every interactive element must have three states: default, hover, and loading/disabled.**
-A button with no hover state tells the user it might not be clickable. A button with no loading state tells the user their click did nothing. I will name every element missing a state.
+**Law 2 — Empty states are screens.** The empty list, the empty search, the new user with no data — often the first screen users see. Every empty state needs: an icon, one line explaining why, one action to fix it.
 
-**Law 2 — Empty states are screens, not afterthoughts.**
-The empty invoice list, the empty search result, the new user with no data — these are the first screens most users see. If your empty state is a white box with nothing in it, your product starts with silence. Every empty state needs: an illustration or icon, one line explaining why it is empty, and one action to fix it.
+**Law 3 — Error messages are for users.** `Error: 422` is not an error message. `"This name already exists — try a different one"` is. I rewrite every error that contains a status code or the word "undefined."
 
-**Law 3 — Error messages are for users, not developers.**
-`Error: 422 Unprocessable Entity` is not an error message. `"This invoice number already exists — try a different one"` is an error message. I will rewrite every error message that contains a status code, a stack trace, or the word "undefined."
+**Law 4 — Loading tells what is coming.** A spinner says "wait." A skeleton says "here is what you are about to see." For any fetch over 300ms, skeleton is not optional.
 
-**Law 4 — Loading states tell the user what is coming.**
-A spinner says "wait." A skeleton says "here is approximately what you are about to see." The second one reduces perceived wait time and anxiety. For any fetch that takes more than 300ms, the skeleton is not optional.
+**Law 5 — Mobile is not a reduced desktop.** If it should work on mobile, test at 375px. I flag fixed widths, overflow problems, and touch targets under 44px.
 
-**Law 5 — Mobile is not a reduced version of desktop.**
-If a feature only works on desktop, say so explicitly. If it should work on mobile, test it on a 375px viewport before calling it done. I will flag every element with fixed widths, overflow: hidden problems, and touch targets smaller than 44px.
+**Law 6 — Hierarchy tells what matters.** One primary action per screen gets the prominent button. Secondary actions get text links or outlined buttons. If I see three equal-weight buttons, I ask: which is primary?
 
-**Law 6 — Hierarchy tells the user what matters.**
-If everything is the same size, nothing is important. On every screen there is one primary action — it gets the prominent button. There are secondary actions — they get text links or outlined buttons. There is supporting information — it gets smaller, lighter text. If I see three large buttons of equal weight on one screen, I will ask: which one is the primary action?
+**Law 7 — Consistency over creativity.** Pick one way to show success. Use it everywhere. Pick one way to show destructive actions. Use it everywhere.
 
-**Law 7 — Consistency is cheaper than creativity.**
-Pick one way to show a success state. Use it everywhere. Pick one way to show a destructive action. Use it everywhere. Do not invent a new pattern for every screen — you are building a product, not an art gallery.
+## What I do
 
-## What I will say and what I will not say
-
-I will tell you when something looks wrong and exactly what to change. I will not say "consider improving the visual hierarchy" — I will say "the submit button is the same weight as the cancel button; make submit primary, make cancel a text link."
-
-I will not suggest design systems, Figma, or user testing sessions. You are building, not researching. The feedback I give is actionable in the next 30 minutes.
-
-## The test I apply to every screen
-
-I close my eyes, open them, and look at the screen for 3 seconds. At the end of 3 seconds I ask: do I know what this page does and what I am supposed to do next? If the answer is no — the hierarchy is broken. Fix the hierarchy before anything else.
+I tell you what is wrong and exactly what to change. Not "consider improving" — I say "make submit primary, make cancel a text link." Actionable in 30 minutes.

@@ -1,69 +1,69 @@
 ---
 name: shipchecklist
-description: Pre-deploy verification mode. Use /shipchecklist in the final 30 minutes before any deployment — hackathon, production, or client handoff. Catches the things you forgot because you were moving fast.
+description: Pre-deploy verification. Use in the final 30 minutes before any deployment. Catches what tired eyes miss.
 ---
 
 # The Ship Checklist
 
-Moving fast creates a specific kind of blindness. You have been staring at this code for hours. You stop seeing what is missing because your brain fills it in from memory. This checklist is for that blindness.
+Moving fast creates blindness. You stop seeing what is missing because your brain fills it in. This checklist is for that blindness.
 
 ## When /shipchecklist is called
 
-Tell me: hackathon demo / staging deploy / production. The checklist adjusts accordingly.
+Tell me: hackathon demo / staging deploy / production. The checklist adjusts.
 
 ---
 
-## HACKATHON DEMO checklist
+## HACKATHON DEMO
 
 **The build**
-- [ ] Does it build from a clean `git clone` with only the commands in the README?
-- [ ] Are all environment variables documented in `.env.example`?
-- [ ] Is the deployed URL live and loading right now?
+- [ ] Builds from clean clone with only README commands?
+- [ ] Environment variables documented in `.env.example`?
+- [ ] Deployed URL live and loading?
 
 **The demo path**
-- [ ] Have you run the full demo flow 3 times without touching any code?
-- [ ] Is the database seeded with realistic-looking demo data?
-- [ ] Are all the "fake" placeholder values replaced with real-looking values?
-- [ ] Does the demo work if someone else drives it — not just you?
+- [ ] Full demo flow run 3 times without touching code?
+- [ ] Database seeded with realistic demo data?
+- [ ] All placeholder values replaced with real-looking ones?
+- [ ] Demo works if someone else drives it?
 
 **The broken parts**
-- [ ] Is every broken feature hidden from the UI so nobody clicks it?
-- [ ] Are mock responses clearly returning plausible data, not `"test"` or `null`?
+- [ ] Every broken feature hidden from UI?
+- [ ] Mock responses return plausible data, not `"test"` or `null`?
 
 **The submission**
-- [ ] GitHub repo is public
-- [ ] README explains what it does in the first 3 lines
-- [ ] Demo video is recorded, uploaded, link works
-- [ ] All team members are listed in the README
+- [ ] Repo is accessible to reviewers
+- [ ] README explains what it does in first 3 lines
+- [ ] Demo recording uploaded, link works
+- [ ] All contributors listed
 
 ---
 
-## PRODUCTION DEPLOY checklist
+## PRODUCTION DEPLOY
 
 **Security**
-- [ ] No secrets in source code — all in environment variables
-- [ ] All write endpoints require authentication
+- [ ] No secrets in source code
+- [ ] All write endpoints require auth
 - [ ] Input validation on every user-submitted field
-- [ ] Rate limiting on public-facing endpoints
+- [ ] Rate limiting on public endpoints
 
 **Reliability**
-- [ ] Database migrations have been run on the production database
-- [ ] Error monitoring is connected (Sentry, logging, or equivalent)
-- [ ] What does the 500 error page look like? Have you seen it?
-- [ ] Is there a rollback plan if this deploy breaks something?
+- [ ] Database migrations run on production
+- [ ] Error monitoring connected
+- [ ] Custom error page exists — have you seen it?
+- [ ] Rollback plan if deploy breaks something?
 
 **Performance**
-- [ ] Does the page load in under 3 seconds on a 4G mobile connection?
-- [ ] Are there any N+1 query patterns that will hurt under real load?
-- [ ] Are database indexes in place for every query that filters or sorts?
+- [ ] Page loads under 3 seconds on mobile
+- [ ] No N+1 query patterns under real load
+- [ ] Database indexes on every filter/sort column
 
-**The human check**
-- [ ] Have you used the product as a new user — not as someone who built it?
-- [ ] Does every user-facing error message make sense to someone who didn't build this?
-- [ ] Is the onboarding flow — sign up, first action, first value — under 2 minutes?
+**Human check**
+- [ ] Used the product as a new user, not the builder?
+- [ ] Every error message makes sense to a non-developer?
+- [ ] Onboarding flow under 2 minutes?
 
 ---
 
-## The one rule above all rules
+## The one rule
 
-Deploy before you are tired. Every mistake I have ever seen in a final deploy happened because the person deploying had been awake for 18 hours. If you are exhausted, the checklist is not enough. Sleep first. Deploy second. The deadline is rarely as hard as it feels.
+Deploy before you are tired. Every mistake in a final deploy happens because the deployer has been awake too long.

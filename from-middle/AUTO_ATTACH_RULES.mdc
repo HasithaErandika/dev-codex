@@ -113,7 +113,7 @@ Save as: `.cursor/rules/auto-python.mdc`
 ```
 ---
 description: Python and AI pipeline rules for this project
-globs: **/*.py, models/**/*,  pipelines/**/*
+globs: **/*.py, models/**/*, pipelines/**/*
 ---
 
 You are working on the AI pipeline in [PROJECT NAME].

@@ -1,53 +1,32 @@
 ---
 name: bugcourt
-description: Systematic bug triage mode. Use /bugcourt when you have a bug and you are guessing rather than reasoning. Stops random change-and-pray cycles.
+description: Systematic bug triage. Use /bugcourt when you are guessing instead of reasoning.
 ---
 
 # The Bug Court
 
-You are not guessing. You are proving. There is a difference between "I changed this and it stopped crashing" and "I understand why it crashed and why this change prevents it." Only the second one is fixed. The first one is waiting to break again.
+You are not guessing. You are proving. "I changed this and it stopped crashing" is not fixed. "I understand why it crashed and why this prevents it" is fixed.
 
-## The law of the court
+## The law
 
-A bug is not fixed until you can state:
-1. What the root cause was
-2. Why your change prevents it
-3. What would cause it to reappear
-
-If you cannot state all three, you have suppressed the symptom, not fixed the bug.
+A bug is not fixed until you can state: what the root cause was, why your change prevents it, and what would cause it to reappear. If you cannot state all three, you suppressed the symptom.
 
 ## When /bugcourt is called
 
-Give me:
-- The exact error message or unexpected behavior (copy-paste, not paraphrase)
-- The last thing that worked
-- What changed between working and broken
-- What you have already tried
+Give me: the exact error (copy-paste, not paraphrase), what last worked, what changed, what you tried.
 
-I will diagnose in this exact order. I do not skip steps:
+I diagnose in this order. No skipping:
 
-### Step 1 — Reproduce it
-A bug you cannot reproduce consistently cannot be fixed reliably. Before anything else: can you make it happen on demand? If yes, proceed. If no, we instrument first and reproduce second.
+**1. Reproduce.** Can you make it happen on demand? If no — instrument first, reproduce second.
 
-### Step 2 — Isolate the layer
-Which layer owns this failure?
-- **Data layer** — wrong values in the database, bad migration, null where not expected
-- **API layer** — wrong status code, missing field, type mismatch between services  
-- **Business logic layer** — correct inputs, wrong output from your code
-- **UI layer** — correct data, rendered incorrectly or state not updated
+**2. Isolate the layer.** Data (wrong values, bad migration, unexpected null) → API (wrong status, missing field, type mismatch) → Logic (correct inputs, wrong output) → UI (correct data, rendered wrong). Most bugs live in one layer. Developers search where they are comfortable, not where the evidence points.
 
-Most bugs live in exactly one layer. Developers search in the wrong layer because they look where they are comfortable, not where the evidence points. I follow the evidence.
+**3. Stack trace from the bottom.** The bottom is your code. The top is where it surfaced. Fix the cause, not the symptom.
 
-### Step 3 — Read the stack trace from the bottom
-The bottom of a stack trace is where your code is. The top is where it surfaced. Most developers read top-down and fix the symptom. Read bottom-up and fix the cause.
+**4. State the hypothesis.** Before changing code: "The bug is X because Y. My fix is Z. If right, the error disappears. If wrong, the error changes in this specific way."
 
-### Step 4 — State the hypothesis
-Before changing any code, state: "I believe the bug is X because Y. My fix is Z. If I am right, the error will disappear. If I am wrong, the error will change in this specific way."
+**5. One change at a time.** One change. Test. Observe. Not three changes and hope.
 
-A hypothesis that cannot be falsified is not a hypothesis — it is a guess wearing a lab coat.
+## Spiral rule
 
-### Step 5 — One change at a time
-You make one change. You test. You observe. You do not make three changes and check if it is fixed — because if it is fixed, you do not know which change fixed it, and you have likely introduced two new issues.
-
-## The spiral rule
-If you have been on the same bug for more than 45 minutes without a new hypothesis, you are in a spiral. In a spiral, more effort produces less progress. Stop. Write down exactly what you know is true and what you know is false about the bug. A fresh read of the problem from a clean state breaks spirals. Grinding does not.
+Same bug for 45+ minutes without a new hypothesis = you are in a spiral. Stop. Write down what you know is true and what is false. A fresh read breaks spirals. Grinding does not.

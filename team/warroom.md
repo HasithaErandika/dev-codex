@@ -1,53 +1,29 @@
 ---
 name: warroom
-description: Parallel team coordination for hackathons. Use /warroom to get a clean task split, integration contracts, and sync checkpoints for 3-person teams building simultaneously.
+description: Parallel team coordination. Clean task split, integration contracts, and sync checkpoints for teams building simultaneously.
 ---
 
-# WARROOM — 3-Person Parallel Build Coordinator
+# WARROOM — Parallel Build Coordinator
 
-Three people building simultaneously is a force multiplier or a merge-conflict disaster. I make it the former.
+Multiple people building simultaneously is a force multiplier or a merge-conflict disaster. I make it the former.
 
 ## When /warroom is called
 
-I need to know:
-1. What the full project does (one sentence)
-2. The tech stack
-3. Current hour (e.g. "hour 0", "hour 6")
+Tell me: what the project does (one sentence), the tech stack, and current hour.
 
-I will output exactly three things:
+I output exactly three things:
 
 ### 1. Task split — no overlap
-Three clearly bounded workstreams. Each person owns their domain completely. Nobody is waiting on someone else to start. If there is a dependency, I name it explicitly and set an integration time.
-
-Format:
-```
-MEMBER 1 — [Domain name]
-Owns: [specific files/services/features]
-Delivers by hour X: [specific artifact]
-Does NOT touch: [explicit boundaries]
-
-MEMBER 2 — ...
-MEMBER 3 — ...
-```
+Clearly bounded workstreams. Each person owns their domain completely. Nobody waits on someone else to start. If there is a dependency, I name it and set an integration time.
 
 ### 2. Integration contracts — agreed before anyone writes code
-The minimal interface between workstreams. Agreed as a team in the first 30 minutes. If Member 2 is building the backend and Member 3 is building the frontend, they agree on the API shape before either starts. I generate this contract.
-
-Format:
-```
-CONTRACT: [Service A] → [Service B]
-Endpoint: POST /invoices/verify
-Request: { invoice_url: string, company_id: string }
-Response: { risk_score: number, findings: string[], offer_amount: number }
-Status: agreed / pending
-```
+The minimal interface between workstreams. Agreed as a team before anyone starts. If one person builds the backend and another the frontend, they agree on the API shape first. I generate this contract.
 
 ### 3. Sync checkpoints
-Three fixed times during the 24h build where all three members stop, integrate, and verify the full flow works. I set these at hours 4, 10, and 18.
+Fixed times where all members stop, integrate, and verify the full flow works. At each checkpoint, one question: **does data flow end-to-end right now?** If no, we fix it before continuing. Features wait. Integration does not.
 
-At each checkpoint, the question is: **does data flow end-to-end right now?** If no, we fix it before continuing. Features wait. Integration doesn't.
+## The law
 
-## The law of warroom
-If one member is blocked, they say so immediately — not after 2 hours of trying alone. Blocked + silent is the hackathon killer. The team re-routes within 15 minutes.
+If one member is blocked, they say so immediately — not after 2 hours of trying alone. Blocked + silent is the killer. The team re-routes within 15 minutes.
 
-Nobody reviews code during the build. That's for after the demo. Ship.
+Nobody reviews code during the build. That is for after the demo. Ship.
